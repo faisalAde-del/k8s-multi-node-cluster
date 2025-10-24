@@ -1,0 +1,37 @@
+kind: ReplicationController
+apiVersion: v1
+metadata: 
+  name: myrc
+  namespace: dev
+  labels:
+    app: fe
+spec:
+  selector: 
+    app: bugatti
+  replicas: 5
+  template: 
+    metadata: 
+      name: myapp
+      labels:
+        app: bugatti
+    spec: 
+        containers:
+          - name: javapp
+            image: mylandmarktech/java-web-app
+            ports:
+              - containerPort: 8080
+---
+kind: Service
+apiVersion: v1
+metadata: 
+  namespace: dev
+  name: appsvc
+spec: 
+  selector: 
+    app: bugatti
+  type: NodePort
+  ports:
+  - targetPort: 8080
+    nodePort: 31000
+    port: 80 
+        
